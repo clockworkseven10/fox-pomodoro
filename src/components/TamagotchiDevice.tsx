@@ -41,6 +41,8 @@ export function TamagotchiDevice({
   return (
     <div className="app-container">
       <div className="device-wrapper">
+        <ResetFoxesButton onReset={onResetFoxes} />
+
         <div className="device-frame">
           <Image
             src="/images/tamagotch_fox_ver01.png"
@@ -77,8 +79,6 @@ export function TamagotchiDevice({
             onComplete={onCelebrationComplete}
           />
         </div>
-
-        <ResetFoxesButton onReset={onResetFoxes} />
       </div>
     </div>
   );

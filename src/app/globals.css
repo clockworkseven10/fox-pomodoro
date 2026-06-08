@@ -29,6 +29,7 @@ body {
 
 .device-wrapper {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 0.75rem;
 }
@@ -69,11 +70,13 @@ body {
 .timer-display {
   margin: 0;
   font-family: "Press Start 2P", monospace;
-  font-size: clamp(0.45rem, 2.8vw, 0.55rem);
+  font-size: clamp(calc(0.5rem + 1pt), calc(3.1vw + 1pt), calc(0.62rem + 1pt));
   color: #2a3a6a;
   text-align: center;
   line-height: 1.4;
   letter-spacing: 0.05em;
+  position: relative;
+  top: -15px;
 }
 
 .fox-row {
@@ -89,7 +92,6 @@ body {
   height: clamp(14px, 4.5vw, 20px);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  mix-blend-mode: lighten;
 }
 
 /* Session length buttons on cream body */
@@ -134,7 +136,7 @@ body {
 .control-buttons {
   position: absolute;
   left: 50%;
-  top: 64.5%;
+  top: 66.5%;
   transform: translateX(-50%);
   display: flex;
   gap: clamp(10px, 4vw, 18px);
@@ -142,8 +144,8 @@ body {
 }
 
 .pixel-btn {
-  width: clamp(22px, 6.5vw, 30px);
-  height: clamp(22px, 6.5vw, 30px);
+  width: clamp(18px, 5.5vw, 26px);
+  height: clamp(18px, 5.5vw, 26px);
   border-radius: 50%;
   border: 2px solid #5c3d2e;
   background: #ffd54f;
@@ -228,7 +230,6 @@ body {
 
 @media (max-width: 380px) {
   .device-wrapper {
-    flex-direction: column;
     gap: 1rem;
   }
 
