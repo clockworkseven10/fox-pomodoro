@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { useFoxCount } from "@/hooks/useFoxCount";
 import { usePomodoroTimer } from "@/hooks/usePomodoroTimer";
+import { playMagicCompleteSound, unlockAudio } from "@/lib/playMagicSound";
 import { TamagotchiDevice } from "./TamagotchiDevice";
 
 export function PomodoroApp() {
@@ -11,6 +12,7 @@ export function PomodoroApp() {
   const { foxCount, addFox, resetFoxes } = useFoxCount();
 
   const handleSessionComplete = useCallback(() => {
+    playMagicCompleteSound();
     setCelebrating(true);
     setPendingFox(true);
   }, []);
@@ -34,6 +36,11 @@ export function PomodoroApp() {
     }
   }, [addFox, pendingFox]);
 
+  const handleStart = useCallback(() => {
+    unlockAudio();
+    start();
+  }, [start]);
+
   return (
     <TamagotchiDevice
       remainingMs={remainingMs}
@@ -42,7 +49,7 @@ export function PomodoroApp() {
       sessionOptions={sessionOptions}
       isRunning={status === "running"}
       celebrating={celebrating}
-      onStart={start}
+      onStart={handleStart}
       onPause={pause}
       onResetTimer={reset}
       onSelectSession={selectSession}
